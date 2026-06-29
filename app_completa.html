@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reconstruyendo Venezuela</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+  <!-- ============ LANDING ============ -->
+  <div class="view active" id="view-landing">
+    <nav id="landing-nav">
+      <div class="nav-inner">
+        <div class="logo">
+          <div class="logo-icon">🇻🇪</div>Reconstruyendo Venezuela
+        </div>
+        <ul class="nav-links">
+          <li><a onclick="scrollTo('why')">¿Por qué ayudar?</a></li>
+          <li><a onclick="scrollTo('phases')">Fases</a></li>
+          <li><a onclick="scrollTo('donations')">Donaciones</a></li>
+          <li><a onclick="scrollTo('transparency')">Transparencia</a></li>
+          <li><a onclick="scrollTo('faq-sec')">FAQ</a></li>
+        </ul>
+        <div class="nav-right">
+          <button class="btn-nav-ghost" onclick="showAdminLogin()">🔒 Admin</button>
+          <button class="btn-nav-primary" onclick="openDonModal()">🟢 Donar Ahora</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="hero-badge"><span class="pulse-dot"></span>PROYECTO ACTIVO · DONACIONES ABIERTAS</div>
+        <h1 class="hero-title">Reconstruyendo Venezuela,<br><span class="grad">Una Familia a la Vez</span></h1>
+        <p class="hero-sub">Cada aporte representa alimentos, medicinas y esperanza para miles de familias afectadas por
+          la emergencia. Tu contribución se verifica y publica con total transparencia.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="openDonModal()">🟢 Donar Ahora</button>
+          <button class="btn-outline" onclick="scrollTo('why')">Conocer el Proyecto</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box"><span class="stat-num" id="cnt1">0</span><span class="stat-lbl">Familias ayudadas</span>
+          </div>
+          <div class="stat-box"><span class="stat-num" id="cnt2">0</span><span class="stat-lbl">Donaciones
+              aprobadas</span></div>
+          <div class="stat-box"><span class="stat-num" id="cnt3">0</span><span class="stat-lbl">Estados atendidos</span>
+          </div>
+          <div class="stat-box"><span class="stat-num">100%</span><span class="stat-lbl">Transparencia</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="sec why-bg" id="why">
+      <div class="sec-label">¿Por qué ayudar?</div>
+      <h2 class="sec-title">Cada área de necesidad<br>requiere tu apoyo</h2>
+      <p class="sec-sub">Las familias venezolanas enfrentan múltiples carencias simultáneas. Tu donación se canaliza
+        directamente a las áreas más críticas.</p>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon" style="background:#fff7e0">🍞</div>
+          <h3>Alimentos</h3>
+          <p>Canastas nutritivas para familias sin acceso regular a comida. Priorizamos niños y adultos mayores en
+            vulnerabilidad extrema.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon" style="background:#e0f0ff">💧</div>
+          <h3>Agua Potable</h3>
+          <p>Sistemas de filtración y suministro para comunidades sin acceso al servicio básico de agua corriente.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon" style="background:#ffe0e0">🏥</div>
+          <h3>Medicina</h3>
+          <p>Medicamentos esenciales, material médico y atención primaria para enfermedades crónicas y urgencias.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon" style="background:#e0ffe8">🏠</div>
+          <h3>Reconstrucción</h3>
+          <p>Materiales y mano de obra para restaurar viviendas dañadas. Cada familia merece un techo digno y seguro.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASES -->
+    <section class="sec" id="phases">
+      <div class="sec-label">Proyecto por fases</div>
+      <h2 class="sec-title">Plan de acción estructurado<br>y transparente</h2>
+      <p class="sec-sub">Trabajamos en fases definidas para garantizar el uso eficiente de cada donación y un impacto
+        medible.</p>
+      <div class="phases-grid">
+        <div class="phase-card">
+          <div class="ph-head">
+            <div class="ph-num">Fase 1</div>
+            <h3>Suministros esenciales</h3>
+          </div>
+          <div class="ph-body">
+            <ul class="ph-list">
+              <li>Alimentos y canastas básicas</li>
+              <li>Agua potable y filtros</li>
+              <li>Medicamentos esenciales</li>
+              <li>Productos de higiene personal</li>
+            </ul>
+            <div class="prog-wrap">
+              <div class="prog-labels"><span>Progreso actual</span><strong id="p1lbl">68%</strong></div>
+              <div class="prog-bar">
+                <div class="prog-fill" id="p1bar" style="width:68%"></div>
+              </div>
+            </div>
+            <button class="btn-phase" onclick="openDonModal()">Donar para esta fase</button>
+          </div>
+        </div>
+        <div class="phase-card">
+          <div class="ph-head">
+            <div class="ph-num">Fase 2</div>
+            <h3>Fabricación de mobiliario</h3>
+          </div>
+          <div class="ph-body">
+            <ul class="ph-list">
+              <li>Mesas y sillas para el hogar</li>
+              <li>Camas y catres</li>
+              <li>Escritorios escolares</li>
+              <li>Herramientas para talleres</li>
+            </ul>
+            <div class="prog-wrap">
+              <div class="prog-labels"><span>Progreso actual</span><strong id="p2lbl">21%</strong></div>
+              <div class="prog-bar">
+                <div class="prog-fill" id="p2bar" style="width:21%"></div>
+              </div>
+            </div>
+            <button class="btn-phase" onclick="openDonModal()">Apoyar esta fase</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DONATIONS -->
+    <section class="sec why-bg" id="donations">
+      <div class="sec-label">Donaciones</div>
+      <h2 class="sec-title">Elige cómo quieres impactar</h2>
+      <p class="sec-sub">Cada barra de progreso se actualiza únicamente cuando el administrador aprueba y verifica tu
+        comprobante.</p>
+      <div class="don-grid">
+        <div class="don-card">
+          <div class="don-img" style="background:linear-gradient(135deg,#fff7e0,#ffe8a0)">🍽️</div>
+          <div class="don-body">
+            <h3>Alimentar una familia</h3>
+            <div class="don-amount">$20 <span>USD / semana</span></div>
+            <div class="don-prog">
+              <div class="pl"><span>Meta alcanzada</span><span id="dp1l">80%</span></div>
+              <div class="pb">
+                <div class="pf" id="dp1" style="width:80%;background:linear-gradient(90deg,#FFC857,#ff9f0a)"></div>
+              </div>
+            </div><button class="btn-don" onclick="openDonModal()">Donar ahora</button>
+          </div>
+        </div>
+        <div class="don-card">
+          <div class="don-img" style="background:linear-gradient(135deg,#e0f0ff,#b0d4f8)">💊</div>
+          <div class="don-body">
+            <h3>Kit de medicinas</h3>
+            <div class="don-amount">$50 <span>USD por kit</span></div>
+            <div class="don-prog">
+              <div class="pl"><span>Meta alcanzada</span><span id="dp2l">45%</span></div>
+              <div class="pb">
+                <div class="pf" id="dp2" style="width:45%;background:linear-gradient(90deg,#0A4DFF,#39A0FF)"></div>
+              </div>
+            </div><button class="btn-don" onclick="openDonModal()">Donar ahora</button>
+          </div>
+        </div>
+        <div class="don-card">
+          <div class="don-img" style="background:linear-gradient(135deg,#e0ffe8,#a0e8c0)">🧱</div>
+          <div class="don-body">
+            <h3>Materiales de construcción</h3>
+            <div class="don-amount">$100 <span>USD por lote</span></div>
+            <div class="don-prog">
+              <div class="pl"><span>Meta alcanzada</span><span id="dp3l">22%</span></div>
+              <div class="pb">
+                <div class="pf" id="dp3" style="width:22%;background:linear-gradient(90deg,#28C76F,#00c48c)"></div>
+              </div>
+            </div><button class="btn-don" onclick="openDonModal()">Donar ahora</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUNTER -->
+    <div class="counter-sec">
+      <div class="counter-grid">
+        <div class="cnt-item">
+          <div class="cnt-num">+12.500</div>
+          <div class="cnt-lbl">Personas ayudadas</div>
+        </div>
+        <div class="cnt-item">
+          <div class="cnt-num" id="pubcnt">+840</div>
+          <div class="cnt-lbl">Donaciones recibidas</div>
+        </div>
+        <div class="cnt-item">
+          <div class="cnt-num">+18</div>
+          <div class="cnt-lbl">Comunidades activas</div>
+        </div>
+        <div class="cnt-item">
+          <div class="cnt-num">97%</div>
+          <div class="cnt-lbl">Fondos ejecutados</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRANSPARENCY -->
+    <section class="trans-sec" id="transparency">
+      <div class="sec-label">Transparencia</div>
+      <h2 class="sec-title">Donaciones verificadas<br>y publicadas</h2>
+      <p style="font-size:14px;color:rgba(255,255,255,.45);line-height:1.7;max-width:500px;margin-bottom:28px">Solo las
+        donaciones revisadas y aprobadas por el equipo aparecen en este listado público.</p>
+      <table class="trans-table">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Donante</th>
+            <th>Monto</th>
+            <th>Método</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="public-trans"></tbody>
+      </table>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="sec" id="testimonials">
+      <div class="sec-label">Testimonios</div>
+      <h2 class="sec-title">Historias reales de transformación</h2>
+      <p class="sec-sub">Cada historia representa una familia que recuperó su dignidad gracias a tu apoyo.</p>
+      <div class="test-grid">
+        <div class="test-card">
+          <div class="test-top">
+            <div class="test-b">🏚️<span class="test-bl">Antes</span></div>
+            <div class="test-a">🍽️<span class="test-al">Después</span></div>
+          </div>
+          <div class="test-body">
+            <p>"No teníamos para comer tres veces al día. Hoy nuestros hijos van a la escuela con el estómago lleno."
+            </p>
+            <div class="test-name">— Familia Rodríguez, Caracas</div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="test-top">
+            <div class="test-b">😰<span class="test-bl">Antes</span></div>
+            <div class="test-a">💊<span class="test-al">Después</span></div>
+          </div>
+          <div class="test-body">
+            <p>"Mi madre necesitaba insulina y no podíamos comprarla. Gracias a las donaciones, hoy está bien y sonríe."
+            </p>
+            <div class="test-name">— Pedro A., Maracaibo</div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="test-top">
+            <div class="test-b">🏗️<span class="test-bl">Antes</span></div>
+            <div class="test-a">🏠<span class="test-al">Después</span></div>
+          </div>
+          <div class="test-body">
+            <p>"El techo se cayó en las lluvias. Con los materiales que recibimos, reconstruimos nuestra casa en dos
+              semanas."</p>
+            <div class="test-name">— Ana L., Valencia</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-bg" id="faq-sec">
+      <div class="sec-label">Preguntas frecuentes</div>
+      <h2 class="sec-title">Todo lo que necesitas saber</h2>
+      <div class="faq-wrap" id="faq-list"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo" style="color:#fff;margin-bottom:8px">
+            <div class="logo-icon">🇻🇪</div>Reconstruyendo Venezuela
+          </div>
+          <p>Una iniciativa humanitaria comprometida con la transparencia total y el impacto real en las familias
+            venezolanas.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Proyecto</h4><a onclick="scrollTo('why')">¿Por qué ayudar?</a><a onclick="scrollTo('phases')">Fases</a><a
+            onclick="scrollTo('transparency')">Transparencia</a><a onclick="scrollTo('testimonials')">Testimonios</a>
+        </div>
+        <div class="footer-col">
+          <h4>Donar</h4><a onclick="openDonModal()">Hacer una donación</a><a onclick="scrollTo('donations')">Ver
+            categorías</a><a onclick="scrollTo('faq-sec')">Preguntas frecuentes</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4><a>📧 info@reconstruyendo.ve</a><a>📱 WhatsApp</a><a>Aviso legal</a><a>Privacidad</a>
+        </div>
+      </div>
+      <div class="footer-bot">
+        <span>© 2025 Reconstruyendo Venezuela · Todos los derechos reservados</span>
+        <div class="social-row">
+          <div class="soc">🐦</div>
+          <div class="soc">📘</div>
+          <div class="soc">📸</div>
+          <div class="soc">💬</div>
+        </div>
+      </div>
+    </footer>
+  </div><!-- /view-landing -->
+
+  <!-- ===== DONATION MODAL ===== -->
+  <div class="overlay" id="don-overlay">
+    <div class="modal">
+      <button class="m-close" onclick="closeDonModal()">×</button>
+      <div id="don-form">
+        <h2>Hacer una donación</h2>
+        <p class="modal-sub">Tu comprobante será revisado y publicado una vez verificado.</p>
+        <div class="fg"><label>Nombre (opcional)</label><input type="text" id="f-name"
+            placeholder="Deja en blanco para donar como Anónimo" /></div>
+        <div class="fg"><label>Correo electrónico *</label><input type="email" id="f-email"
+            placeholder="tu@correo.com" /></div>
+        <div class="fg"><label>WhatsApp *</label><input type="tel" id="f-wa" placeholder="+58 412 000 0000" /></div>
+        <div class="fg"><label>Monto (USD) *</label><input type="number" id="f-amount" placeholder="20" min="1" /></div>
+        <div class="fg"><label>Método de pago *</label>
+          <div class="methods">
+            <button class="method-btn on" onclick="selMethod(this)">🏦 Transferencia</button>
+            <button class="method-btn" onclick="selMethod(this)">📱 Pago Móvil</button>
+            <button class="method-btn" onclick="selMethod(this)">🟡 Binance</button>
+            <button class="method-btn" onclick="selMethod(this)">💵 USDT</button>
+            <button class="method-btn" onclick="selMethod(this)">₿ Bitcoin</button>
+            <button class="method-btn" onclick="selMethod(this)">⟠ Ethereum</button>
+          </div>
+        </div>
+        <div class="fg"><label>Comprobante de pago *</label>
+          <div class="upload-z" onclick="toast('📎 En producción aquí subes tu comprobante PDF/JPG/PNG','i')">
+            <p>📎 Haz clic para subir tu comprobante</p><strong>PDF · JPG · PNG · máx 10 MB</strong>
+          </div>
+        </div>
+        <div class="chk-row"><input type="checkbox" id="f-terms" /><label for="f-terms">Acepto los <a href="#"
+              style="color:#0A4DFF">términos y condiciones</a> y la <a href="#" style="color:#0A4DFF">política de
+              privacidad</a>.</label></div>
+        <button class="btn-submit" onclick="submitDon()">Enviar donación →</button>
+      </div>
+      <div class="success-view" id="don-success">
+        <div class="s-check">✅</div>
+        <h3>¡Gracias por tu apoyo!</h3>
+        <p>Tu comprobante está siendo revisado por nuestro equipo.<br><br>Recibirás una notificación por WhatsApp y
+          correo cuando sea aprobado.<br><br><strong>Venezuela te lo agradece. 🇻🇪</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN LOGIN ===== -->
+  <div id="login-overlay" style="display:none">
+    <div class="lcard">
+      <div class="l-ico">🔒</div>
+      <h2>Panel Administrativo</h2>
+      <p>Reconstruyendo Venezuela · Acceso restringido</p>
+      <input type="text" id="l-user" placeholder="Usuario" value="admin" />
+      <input type="password" id="l-pass" placeholder="Contraseña" value="admin123" />
+      <button class="lbtn" onclick="doLogin()">Ingresar →</button>
+      <p class="l-hint">Usuario: admin · Contraseña: admin123</p>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN VIEW ===== -->
+  <div id="admin-view">
+    <!-- SIDEBAR -->
+    <div class="a-sidebar">
+      <div class="a-logo">
+        <div class="a-logo-icon">🇻🇪</div><span>Reconstruyendo<br>Venezuela</span>
+      </div>
+      <nav class="a-nav">
+        <div class="a-sec">Principal</div>
+        <div class="a-item on" onclick="aPage('dashboard',this)"><span class="a-icon">📊</span>Dashboard</div>
+        <div class="a-item" onclick="aPage('donations',this)"><span class="a-icon">💰</span>Donaciones<span
+            class="a-badge" id="pend-cnt">4</span></div>
+        <div class="a-sec">Contenido</div>
+        <div class="a-item" onclick="aPage('phases',this)"><span class="a-icon">🗺️</span>Fases</div>
+        <div class="a-item" onclick="aPage('gallery',this)"><span class="a-icon">🖼️</span>Galería</div>
+        <div class="a-item" onclick="aPage('testimonials',this)"><span class="a-icon">💬</span>Testimonios</div>
+        <div class="a-item" onclick="aPage('faq-admin',this)"><span class="a-icon">❓</span>FAQ</div>
+        <div class="a-sec">Sistema</div>
+        <div class="a-item" onclick="aPage('users',this)"><span class="a-icon">👥</span>Usuarios</div>
+        <div class="a-item" onclick="aPage('settings',this)"><span class="a-icon">⚙️</span>Configuración</div>
+      </nav>
+      <div class="a-user">
+        <div class="a-av">AD</div>
+        <div class="a-uinfo">
+          <div class="a-uname">Administrador</div>
+          <div class="a-urole">Super Admin</div>
+        </div>
+        <button class="a-logout" onclick="doLogout()" title="Salir">⏻</button>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="a-main">
+      <div class="a-topbar">
+        <div class="a-topbar-title" id="a-title">Dashboard</div>
+        <input class="a-search" placeholder="🔍  Buscar donaciones..." />
+        <span style="font-size:18px;cursor:pointer;position:relative">🔔<span
+            style="width:7px;height:7px;background:var(--red);border-radius:50%;position:absolute;top:-1px;right:-1px;display:block;border:2px solid #0a1120"></span></span>
+        <button class="ab ab-ghost" onclick="switchToLanding()">← Ver landing</button>
+      </div>
+      <div class="a-content">
+
+        <!-- DASHBOARD -->
+        <div class="apage on" id="apage-dashboard">
+          <div class="a-stats">
+            <div class="a-stat bl">
+              <div class="a-stat-ico">💰</div>
+              <div class="a-stat-lbl">Total recaudado</div>
+              <div class="a-stat-val" id="total-raised">$14,820</div>
+              <div class="a-stat-trend tup">↑ +12% este mes</div>
+            </div>
+            <div class="a-stat ye">
+              <div class="a-stat-ico">⏳</div>
+              <div class="a-stat-lbl">Pendientes</div>
+              <div class="a-stat-val" id="dash-pend-val">4</div>
+              <div style="font-size:10px;color:var(--amuted);margin-top:4px">requieren revisión</div>
+            </div>
+            <div class="a-stat gr">
+              <div class="a-stat-ico">✅</div>
+              <div class="a-stat-lbl">Aprobadas</div>
+              <div class="a-stat-val" id="dash-appr-val">836</div>
+              <div class="a-stat-trend tup">↑ +28 esta semana</div>
+            </div>
+            <div class="a-stat re">
+              <div class="a-stat-ico">❌</div>
+              <div class="a-stat-lbl">Rechazadas</div>
+              <div class="a-stat-val">14</div>
+              <div class="a-stat-trend tdn">↓ 1.6% del total</div>
+            </div>
+          </div>
+          <div class="ag2">
+            <div class="acard">
+              <div class="a-shdr">
+                <h3>📈 Donaciones últimas 2 semanas</h3>
+              </div>
+              <div class="mini-bars" id="mini-bars"></div>
+              <div style="display:flex;justify-content:space-between;margin-top:5px"><span
+                  style="font-size:10px;color:var(--amuted)">Jun 13</span><span
+                  style="font-size:10px;color:var(--amuted)">Jun 27</span></div>
+            </div>
+            <div class="acard">
+              <div class="a-shdr">
+                <h3>🎯 Progreso por fase</h3>
+              </div>
+              <div style="margin-top:6px">
+                <div style="margin-bottom:13px">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:5px"><span
+                      style="font-size:12px;font-weight:600;color:var(--atext)">Fase 1 · Suministros</span><span
+                      style="font-size:12px;font-weight:900;color:var(--blue)" id="dp1-lbl">68%</span></div>
+                  <div style="height:7px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden">
+                    <div id="dp1-bar"
+                      style="height:100%;width:68%;background:linear-gradient(90deg,var(--blue),var(--sky));border-radius:100px">
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:5px"><span
+                      style="font-size:12px;font-weight:600;color:var(--atext)">Fase 2 · Mobiliario</span><span
+                      style="font-size:12px;font-weight:900;color:var(--sky)" id="dp2-lbl">21%</span></div>
+                  <div style="height:7px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden">
+                    <div id="dp2-bar"
+                      style="height:100%;width:21%;background:linear-gradient(90deg,var(--sky),#a0c8ff);border-radius:100px">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="a-shdr">
+            <h3>⏳ Pendientes de revisión</h3><button class="ab ab-blue"
+              onclick="aPage('donations',document.querySelector('[onclick*=donations]'))">Ver todas</button>
+          </div>
+          <div class="a-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Donante</th>
+                  <th>Monto</th>
+                  <th>Método</th>
+                  <th>Fecha</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="dash-tbl"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- DONATIONS -->
+        <div class="apage" id="apage-donations">
+          <div class="a-shdr">
+            <h3>Gestión de Donaciones</h3>
+            <div style="display:flex;gap:7px">
+              <select class="afilter" id="fs" onchange="renderDonTable()">
+                <option value="all">Todos los estados</option>
+                <option value="pending">Pendientes</option>
+                <option value="approved">Aprobadas</option>
+                <option value="rejected">Rechazadas</option>
+              </select>
+              <select class="afilter" id="fm" onchange="renderDonTable()">
+                <option value="all">Todos los métodos</option>
+                <option>USDT</option>
+                <option>BTC</option>
+                <option>Transferencia</option>
+                <option>Pago Móvil</option>
+                <option>Binance</option>
+              </select>
+            </div>
+          </div>
+          <div class="a-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Donante</th>
+                  <th>Monto</th>
+                  <th>Método</th>
+                  <th>Fecha</th>
+                  <th>Comprobante</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="don-tbl"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PHASES -->
+        <div class="apage" id="apage-phases">
+          <div class="a-shdr">
+            <h3>Gestión de Fases</h3><button class="ab ab-blue" onclick="toast('✅ Cambios guardados','s')">Guardar
+              cambios</button>
+          </div>
+          <div id="phases-admin"></div>
+          <button class="ab ab-ghost" style="margin-top:14px" onclick="toast('➕ Disponible en producción','i')">+ Nueva
+            fase</button>
+        </div>
+
+        <!-- GALLERY -->
+        <div class="apage" id="apage-gallery">
+          <div class="a-shdr">
+            <h3>Galería de Impacto</h3><select class="afilter">
+              <option>Todas las categorías</option>
+              <option>Entregas</option>
+              <option>Voluntarios</option>
+              <option>Reconstrucción</option>
+              <option>Videos</option>
+            </select>
+          </div>
+          <div class="a-upload" onclick="toast('📤 Selecciona archivos JPG/PNG/MP4','i')">
+            <div style="font-size:26px;margin-bottom:7px">☁️</div>
+            <p>Arrastra fotos o videos aquí, o haz clic para seleccionar</p><strong>JPG · PNG · MP4 · máx 50 MB por
+              archivo</strong>
+          </div>
+          <div class="gal-grid" id="gal-grid"></div>
+        </div>
+
+        <!-- TESTIMONIALS -->
+        <div class="apage" id="apage-testimonials">
+          <div class="a-shdr">
+            <h3>Testimonios</h3><button class="ab ab-blue" onclick="toast('➕ Editor disponible en producción','i')">+
+              Agregar</button>
+          </div>
+          <div id="test-admin"></div>
+        </div>
+
+        <!-- FAQ ADMIN -->
+        <div class="apage" id="apage-faq-admin">
+          <div class="a-shdr">
+            <h3>Preguntas Frecuentes</h3><button class="ab ab-blue" onclick="toast('✅ Pregunta agregada','s')">+ Nueva
+              pregunta</button>
+          </div>
+          <p style="font-size:11px;color:var(--amuted);margin-bottom:12px">Haz clic en ✏️ para editar · Arrastra para
+            reordenar</p>
+          <div id="faq-admin"></div>
+        </div>
+
+        <!-- USERS -->
+        <div class="apage" id="apage-users">
+          <div class="a-shdr">
+            <h3>Gestión de Usuarios</h3><button class="ab ab-blue" onclick="toast('✅ Invitación enviada','s')">+ Invitar
+              usuario</button>
+          </div>
+          <div id="users-admin"></div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="apage" id="apage-settings">
+          <div class="a-shdr">
+            <h3>Configuración del Proyecto</h3><button class="ab ab-blue"
+              onclick="toast('✅ Configuración guardada','s')">Guardar</button>
+          </div>
+          <div class="ag2">
+            <div class="acard">
+              <h3 style="font-size:13px;font-weight:700;color:var(--atext);margin-bottom:14px">💳 Cuentas bancarias</h3>
+              <div class="sg"><label>Banco principal</label><input placeholder="Banco de Venezuela · 0102-..." /></div>
+              <div class="sg"><label>Número Pago Móvil</label><input placeholder="+58 412 000 0000" /></div>
+              <div class="sg"><label>ID Binance Pay</label><input placeholder="123456789" /></div>
+            </div>
+            <div class="acard">
+              <h3 style="font-size:13px;font-weight:700;color:var(--atext);margin-bottom:14px">🪙 Billeteras cripto</h3>
+              <div class="sg"><label>USDT (TRC20)</label><input placeholder="T..." /></div>
+              <div class="sg"><label>Bitcoin</label><input placeholder="bc1..." /></div>
+              <div class="sg"><label>Ethereum</label><input placeholder="0x..." /></div>
+            </div>
+            <div class="acard">
+              <h3 style="font-size:13px;font-weight:700;color:var(--atext);margin-bottom:14px">📱 WhatsApp admin</h3>
+              <div class="sg"><label>Número administrador</label><input placeholder="+58 412 000 0000" /></div>
+              <div class="sg"><label>Mensaje al recibir donación</label><textarea
+                  placeholder="Nueva donación recibida. Monto: {monto}. Método: {metodo}."></textarea></div>
+            </div>
+            <div class="acard">
+              <h3 style="font-size:13px;font-weight:700;color:var(--atext);margin-bottom:14px">✉️ Correo electrónico
+              </h3>
+              <div class="sg"><label>Remitente</label><input placeholder="noreply@reconstruyendo.ve" /></div>
+              <div class="sg"><label>Asunto confirmación</label><input placeholder="Tu donación fue aprobada ✅" /></div>
+              <div class="sg"><label>Mensaje al donante</label><textarea
+                  placeholder="Tu donación de {monto} fue aprobada. ¡Gracias!"></textarea></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /a-content -->
+    </div><!-- /a-main -->
+  </div><!-- /admin-view -->
+
+  <!-- PROOF MODAL -->
+  <div class="amodal-overlay" id="proof-modal">
+    <div class="amodal">
+      <button class="amodal-close" onclick="closeProof()">×</button>
+      <h3>Revisar comprobante</h3>
+      <p class="asub" id="proof-sub">Revisa los detalles antes de actuar</p>
+      <div class="proof-prev">📄</div>
+      <div class="proof-meta" id="proof-meta"></div>
+      <div class="amodal-acts">
+        <button class="ab ab-red" onclick="proofAction('reject')">❌ Rechazar</button>
+        <button class="ab ab-ghost" onclick="closeProof()">Cancelar</button>
+        <button class="ab ab-green" onclick="proofAction('approve')">✅ Aprobar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast-el"></div>
+
+<script src="app.js"></script>
+</body>
+
+</html>
